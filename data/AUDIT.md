@@ -63,3 +63,5 @@ The existing model results remain retrospective. The check does not substitute d
 ## Survey calendar
 
 [Flight windows](../reports/survey_calendar.csv) cover the 1995–2015 comparison study. December belongs to the next winter year. January through March belong to the current winter year. This is a convention for checking this study only. It does not define the Mech index year. Where sector dates differ, the report shows the agency dates and links to their source. Dates remain blank for interpolated winters. Flight dates cannot substitute for release dates.
+
+[Independent review checklist](../docs/REVIEW.md)
