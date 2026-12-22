@@ -34,4 +34,33 @@ assert(elements.download.split('\n').slice(1).every(row=>{
 }))
 elements.reset.onclick()
 assert.equal(elements.wolves.value,p.wolves)
-console.log('Passed')
+
+// Use the simulator's own JS and the production Python stepper for every year.
+const {execFileSync} = await import('node:child_process')
+const cases = [p, {...p, wolves:0}, {...p, elk:0},
+               {...p, elk:2400, wolves:37, growth:.09, capacity:9800, kills:17, loss:.29}]
+const python = execFileSync('python3', ['-c', `
+import json, sys
+from src.model import advance
+results = []
+for p in json.load(sys.stdin):
+    state = p['elk'], p['wolves']
+    params = p['growth'], p['capacity'], p['kills'], p['loss']
+    trajectory = [state]
+    for _ in range(30):
+        state = advance(state, params)
+        trajectory.append(state)
+    results.append(trajectory)
+print(json.dumps(results, allow_nan=False))
+`], {input:JSON.stringify(cases), cwd:new URL('../', import.meta.url)})
+const trajectories = JSON.parse(python)
+for (const [i, params] of cases.entries()) {
+  for (const [year, elk, wolves] of run(params)) {
+    for (const [species, actual] of [elk, wolves].entries()) {
+      const expected = trajectories[i][year][species]
+      assert(Math.abs(actual-expected) <= 1e-9*Math.max(1,expected),
+             `Simulator mismatch in case ${i}, year ${year}, species ${species}`)
+    }
+  }
+}
+console.log('Simulator controls, CSV and 30-year Python comparisons passed')

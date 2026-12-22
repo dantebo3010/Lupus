@@ -2,7 +2,8 @@
 import csv
 from math import exp, log
 from statistics import mean, pstdev
-from src.validate import ROOT, SPECIES, CUTOFF, advance, fit, read_data
+from src.validate import ROOT, SPECIES, CUTOFF, read_data
+from src.model import advance, fit
 
 
 def series(file, field):
