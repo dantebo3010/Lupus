@@ -37,3 +37,13 @@ None of the three new series enters calibration. The kill summaries postdate the
 [HD313 estimates](hd313_harvest.csv) are visual readings from the [Montana FWP management plan, printed p. 223](https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/region-3-elk-plan.pdf#page=28). Bars use the 0 and 400 grid lines as anchors. Round to the nearest ten animals. Small differences within a few animals are below chart resolution. Hunter effort is transcribed from the adjacent table for even licence years only. Antler status does not establish age or sex. The 2017 overlap is a scale check only. Avoid adding approximate categories to the exact totals. Tribal treaty harvest falls outside FWP management authority.
 
 Migrating herd members can cross the park boundary during hunting seasons. District harvest therefore cannot be assigned directly to the park population. Retain these data for review until exact annual district records, survey timing and geographic coverage are reconciled.
+
+### Winter coverage sensitivity · issue #5
+
+Run `python3 -m src.snow_audit` to refresh [snow coverage and paired differences](snow_comparison.csv) from NOAA. [Station metadata](https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt) places [Mammoth](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly) at 1,890.7 m, [Tower Falls](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489025.dly) at 1,912.6 m and [Gardiner](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00243378.dly) at 1,607.8 m. These elevations do not establish historical station continuity.
+
+[NOAA flags](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) distinguish measured traces (T, retain numeric depth) from missing values presumed zero (P, exclude in this sensitivity check). Reject negative or quality-flagged depths. Compare only SNWD in mm. No multi-day precipitation or snowfall accumulation is treated as snow depth.
+
+December through March winters are labelled by ending year. Require 90% coverage for each mean and separately for matched-day differences. In winter 2006 Mammoth has 85 usable days, Tower 90 and Gardiner 107 after excluding 13 presumed zeros. All fall short of 109 days. Across 1995–2025 Tower has 28 qualifying paired winters with a mean difference of +198.4 mm relative to Mammoth. Gardiner has five, averaging −123.0 mm. Each winter receives equal weight. Coverage and geography differ, so keep the stations separate.
+
+The existing retrospective analysis uses Mammoth winter t for year t+1. Verify publication timing and station changes before applying that lag prospectively. Existing climate files retain their original handling of presumed zeros.
