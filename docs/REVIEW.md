@@ -8,12 +8,14 @@ For each row, record the source page, species, survey date, spatial boundary, co
 
 | Check | Evidence to read | Question for the reviewer |
 | --- | --- | --- |
+| Historical wolf charts | [2001 Fig. 5](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=12) and [2002 Fig. 6](https://www.nps.gov/yell/learn/nature/upload/wolfrpt02.pdf#page=12) | Compare the labelled bars with the accompanying regional totals and later chart. Which years change? |
 | 1996 wolves | [1997 report, pp. 8 and 19](https://www.nps.gov/yell/learn/nature/upload/wolf97.pdf#page=8) | Which column is retrospective? Does the 1997 pack grouping apply to 1996? |
 | 2000–01 wolves | [2000 pack table](https://www.nps.gov/yell/learn/nature/upload/Wolfrpt00.pdf#page=8) and [2001 report, pp. 8 and 12](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=8) | Which packs and solitary wolves did each regional estimate include? |
 | 2008 wolves | [December table](https://www.nps.gov/yell/learn/nature/upload/wolf-ar-2008.pdf#page=9) and [early-winter chart](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=2) | Do the two estimates refer to the same date and population? |
 | 2014 wolves | [Pack accounts, pp. 5–6](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=5) | Is there independent evidence assigning the remaining adults to the Northern Range? |
 | Missing elk surveys | [Lemke Table 1](https://arc.lib.montana.edu/ojs/index.php/IJS/article/download/3031/2674#page=4) and [Tallian Appendix S1](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=13) | Which winters lack total counts? Which estimates use later observations? |
 | 1999 elk | [Agency report](https://npshistory.com/publications/yell/ycr/annual-reports/1999.pdf#page=60) and [Tallian Table S1](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=17) | Transcribe both flight dates and sector totals. Can the sources agree on the herd total but disagree on the park share? |
+| 2019 elk | [Working group report](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=1) | Reconstruct observed and classified totals separately. Which release can be dated? |
 | 2020–21 elk | [NPS research archive](https://www.nps.gov/yell/learn/science-publications-reports.htm) | Can a survey record be located for each winter? Distinguish absent documentation from a confirmed cancellation. |
 | Winter 2022–23 elk | [NPS p. 12](https://www.nps.gov/yell/learn/nature/upload/2023-Wolf-Report-final_web.pdf#page=12) and [Montana district 313](https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/2023-montana-elk-counts.pdf#page=2) | Sum the sectors independently. Which number is corroborated? Keep helicopter and fixed-wing results separate. |
 

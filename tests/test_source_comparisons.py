@@ -35,3 +35,19 @@ class SourceComparisons(unittest.TestCase):
         monitoring = {'Rose Creek': 11, 'Druid Peak': 5, 'Leopold': 5}
         self.assertEqual({k: monitoring[k] - roster[k] for k in roster},
                          {'Rose Creek': 1, 'Druid Peak': 0, 'Leopold': 0})
+
+    def test_elk_transcription_and_2019_samples(self):
+        elk = {int(r['year']): r for r in rows('audit.csv') if r['species'] == 'elk'}
+        printed = [
+            16274, 15368, 14304, 13303, 12349, 11513, 10559, 8916, 7659, 6623,
+            5789, 5428, 4870, 4638, 3754, 3349, 2740, 2389, 2287, 2179, 2119,
+            1982, 2104, 1998, 1887, 1844, 1787, 1727,
+        ]
+        self.assertEqual([int(elk[y]['mech_table2']) for y in range(1995, 2023)], printed)
+        self.assertEqual(elk[2023]['mech_table2'], '')
+        survey = elk[2019]
+        self.assertEqual(survey['observed'], '2019-03-17 to 2019-03-19')
+        self.assertEqual(int(survey['comparator']), 5800 - 4352)
+        self.assertNotEqual(int(survey['comparator']), 5510 - 4149)
+        self.assertEqual(survey['release_date'], 'unknown')
+        self.assertEqual(survey['forecast_eligible'], 'pending')

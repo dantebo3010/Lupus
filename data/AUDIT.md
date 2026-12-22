@@ -68,6 +68,19 @@ The [district ledger](elk_hd313_counts.csv) separates report and count years for
 - Dates follow the paper's US format. Winter 1995 includes a December 1994 survey. The 1999 row lists both January 1998 and February 1999. Use the contemporaneous dates in the sector file for that comparison. Blank dates indicate interpolation.
 - These findings apply to Tallian's series only. Mech's processing and the first availability of the underlying records remain unknown. The comparison is for review only and does not feed the model.
 
+## Table 2 provenance and the 2019 helicopter survey
+
+All 28 elk entries for 1995–2022 match [Mech Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358) as printed. The 2023 entry is blank. The caption credits Yellowstone Center for Resources, NPS. The data availability statement identifies no original data in the paper. Neither gives a versioned survey file, smoothing method, interpolation rule or release history. The 995 km² area explains the wolf density approximation. It does not document the elk sector selection. A smooth sequence cannot identify its processing.
+
+The [March 2019 working group report, pp. 1–4](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=1) distinguishes two samples from helicopter flights on 17–19 March.
+
+| Measure | Herd | Outside / HD313 | Park |
+| --- | ---: | ---: | ---: |
+| Observed, Table 4 | 5,800 | 4,352 | 1,448 by subtraction |
+| Classified, Table 1 | 5,510 | 4,149 | 1,361 |
+
+The classified sectors account for 290 fewer elk than the observed herd. Neither park figure equals Mech's 1,887. [Montana Free Press](https://montanafreepress.org/2019/04/05/fewer-elk-counted-in-yellowstone-this-year-but-it-cannot-be-blamed-on-wolves/) dates its coverage to 5 April 2019 and also displays a 2025 update. Its sector numbers sum to the classified sample. This is evidence of contemporary coverage, with no verified first release day for the underlying file or the Table 2 index. Keep the report month, coverage date and later publication separate.
+
 ## Forecast availability check
 
 [Mech Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358) was first published on 14 October 2024. That source alone cannot demonstrate that the same indices were available at the proposed December cutoffs for the 2015–2023 forecasts. Earlier records may exist.
