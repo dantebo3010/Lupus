@@ -29,3 +29,34 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual([int(r['year']) for r in elk], list(range(1995, 2020)))
         for r in elk:
             self.assertEqual(bool(r['range_calves_per_100_cows']), r['coverage']=='range')
+
+    def test_wolf_age_and_group_totals(self):
+        records = rows('wolf_demography.csv')
+        self.assertEqual([int(r['year']) for r in records], list(range(2005, 2026)))
+        dated = {r['date'][:4]:r for r in rows('wolves.csv')}
+        for r in records:
+            year = r['year']
+            self.assertIn('#page=', r['source'])
+            if year == '2014':
+                self.assertEqual((r['adults'], r['surviving_pups'], r['total']), ('','17',''))
+                continue
+            groups = r['group_sizes'].split()
+            self.assertEqual('?' in groups, year=='2009')
+            self.assertEqual(sum(int(n) for n in groups if n!='?'), int(r['total']))
+            self.assertEqual(int(r['adults']) + int(r['surviving_pups']), int(r['total']))
+            if year in dated:
+                self.assertEqual(r['total'], dated[year]['total'])
+                self.assertEqual(r['surviving_pups'], dated[year]['pups'])
+
+    def test_telemetry_and_prey_accounting(self):
+        causes = ('wolf', 'cougar', 'hunter', 'vehicle', 'nutrition_or_exposure',
+                  'unknown_natural', 'unknown')
+        for r in rows('elk_telemetry.csv'):
+            counts = [int(r[k]) for k in causes]
+            self.assertGreaterEqual(min(counts), 0)
+            self.assertEqual(sum(counts), int(r['deaths']))
+        for r in rows('wolf_kills.csv'):
+            self.assertLessEqual(int(r['elk'])+int(r['bison']), int(r['detected_kills']))
+        survey = next(r for r in rows('elk.csv') if r['year']=='2019')
+        self.assertEqual(round(100*629/(5510-629-214-524), 1),
+                         float(survey['range_calves_per_100_cows']))
