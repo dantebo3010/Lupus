@@ -46,3 +46,13 @@ Review changes to generated reports alongside the inputs or code that caused the
 ### Training data availability
 
 The [training input report](../reports/training_availability.csv) checks both populations for each year used by the fixed fit. Every value must agree with the historical input file and have reviewed evidence available by the proposed 31 December 2014 cutoff. Evidence released later cannot validate that fit, even for forecasts made years afterwards. Run `python3 -m src.availability` to rebuild both availability reports. This audit does not refit the model.
+
+### Rolling evaluation
+
+Run `python3 -m unittest tests.test_rolling -v` for synthetic examples. The original retrospective reports still use the fixed fit. The rolling framework is not used to make Yellowstone claims until the source review is complete.
+
+1. Call `src.rolling.forecast(records, start, origins)` with audit rows. Each origin uses a new fit from the first training year through that December. Any missing, nonpositive, delayed or unapproved population blocks all three methods for that origin. Inspect the returned exclusions before scoring.
+2. Compare the last observation, a linear trend over up to three recent annual changes (floored at zero), and a recursive predator–prey simulation. The default horizons are one, three and five years. No later observations reset the simulations.
+3. Supply independently reviewed outcomes to `score(predictions, outcomes)` using (target year, species) keys. Missing outcomes are skipped for every method. Report sample size, MAE and RMSE separately by species and horizon. Overlapping forecast windows share data and should not be treated as independent replicates.
+
+The input ledger records a single value per species and year. Historical revisions require separate dated snapshots before evaluating forecasts as they would have been issued in real time.
