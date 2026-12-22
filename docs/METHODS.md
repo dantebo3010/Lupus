@@ -38,6 +38,7 @@ python3 -m src.validate
 python3 -m src.drivers
 python3 -m src.availability
 python3 -m src.survey_calendar
+python3 -m src.recovery
 git diff --exit-code -- reports/
 ```
 
@@ -70,3 +71,13 @@ Before interpreting scenarios, test recovery on synthetic populations with known
 ### Matched targets
 
 Both scoring functions intersect the target years supplied by the methods present for each species and horizon. Intervals are also grouped by nominal level. Supply each intended method in every comparison group. A completely absent method cannot be inferred from other groups. The point scorer returns signed errors (prediction minus observation) keyed by year. It omits groups without any matched observations. Duplicate forecasts, negative counts and nonfinite values fail validation. A recorded zero remains an observation.
+
+### Synthetic parameter recovery
+
+Run `python3 -m src.recovery` to reproduce the [synthetic diagnostic](../reports/synthetic_recovery.csv). It reads no Yellowstone observations. Starting with 9,000 elk and 40 wolves, simulate 25 annual transitions. Fit to the first 20 transitions. From the last measured training state, recursively predict the next five years with both the generating parameters and the fitted parameters. MAE averages the five errors against the simulated true populations, separately for elk and wolves.
+
+The four cases switch independent process and observation shocks on and off. Both use mean-one lognormal multipliers with log standard deviation 0.05. Process shocks change the population after each annual step. Observation shocks change only what the fitter sees. Separate random streams keep the underlying population identical when only observation error changes. This single seeded example is a diagnostic, not a distribution of expected errors.
+
+In the clean case, the generating parameters reproduce the trajectory exactly. The existing coordinate search estimates growth at about 0.222 instead of 0.200 despite small forecast errors. This demonstrates imperfect recovery by the current fitter. It does not establish that the moving trajectory has multiple exact solutions. With observation error alone the fitted growth reaches the upper bound of 0.4. Check bounds and repeat across seeds before interpreting coefficients.
+
+A separate exact counterexample illustrates why intervention claims need independent evidence. At 5,000 elk and 50 wolves, growth/capacity pairs (0.2, 10,000) and (0.3, 7,500) both give a constant population with maximum kills 20 and loss 0.2. Halving initial wolves while leaving everything else unchanged produces different elk trajectories. No length of observation at that equilibrium alone identifies which response is correct.
