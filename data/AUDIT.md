@@ -49,3 +49,13 @@ The [pack ledger](wolf_packs.csv) lists each component and its PDF page. Except 
 - Some park shares and detection adjustments use neighbouring years. Even a dated survey can have a derived park value. Obtain the year-specific processing history before admitting any of these predictors.
 - Dates follow the paper's US format. Winter 1995 includes a December 1994 survey. The 1999 row lists both January 1998 and February 1999. Use the contemporaneous dates in the sector file for that comparison. Blank dates indicate interpolation.
 - These findings apply to Tallian's series only. Mech's processing and the first availability of the underlying records remain unknown. The comparison is for review only and does not feed the model.
+
+## Forecast availability check
+
+[Mech Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358) was first published on 14 October 2024. That source alone cannot demonstrate that the same indices were available at the proposed December cutoffs for the 2015–2023 forecasts. Earlier records may exist.
+
+Run `python3 -m src.availability` to rebuild the [input review](../reports/availability.csv). Each prediction needs both previous-year populations, even when only wolves have a recorded outcome. The report checks inputs separately from outcomes. It does not certify historical training windows, weather or harvest data.
+
+In the ledger, `release_date` and `release_source` record a verified public release of the **exact reference value** (ISO date and evidence URL). The comparator's observation date and source cannot establish this on their own. Set `forecast_eligible` to `yes` only after reviewing timing, geographic scope, processing and dependencies on later years. A pending row always stays out of the verified set.
+
+The existing model results remain retrospective. The check does not substitute delayed inputs, change fitted parameters or erase the original comparisons.

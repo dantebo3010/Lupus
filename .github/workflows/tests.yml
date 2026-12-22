@@ -41,5 +41,6 @@ jobs:
         run: |
           python -m src.validate
           python -m src.drivers
+          python -m src.availability
           git diff --exit-code -- reports/
           test -z "$(git ls-files --others --exclude-standard reports/)"
