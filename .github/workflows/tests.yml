@@ -42,5 +42,6 @@ jobs:
           python -m src.validate
           python -m src.drivers
           python -m src.availability
+          python -m src.survey_calendar
           git diff --exit-code -- reports/
           test -z "$(git ls-files --others --exclude-standard reports/)"
