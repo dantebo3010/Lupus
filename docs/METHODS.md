@@ -36,6 +36,7 @@ python3 -m unittest discover -v
 node tests/test.mjs
 python3 -m src.validate
 python3 -m src.drivers
+python3 -m src.availability
 git diff --exit-code -- reports/
 ```
 
