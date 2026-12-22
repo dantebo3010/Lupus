@@ -70,3 +70,25 @@ class RollingTests(unittest.TestCase):
         for origins, horizons in [([2000],[1]), ([2001,2001],[1]), ([2001],[0]), ([2001],[1,1])]:
             with self.assertRaises(ValueError):
                 forecast(synthetic(), 2000, origins, horizons)
+
+    def test_methods_only_score_common_years(self):
+        from src.rolling import Prediction
+        inputs = [Prediction(2000,1,'elk','a',110), Prediction(2001,1,'elk','a',150),
+                  Prediction(2001,1,'elk','b',130), Prediction(2002,1,'elk','b',180)]
+        outcomes = {(2001,'elk'):100, (2002,'elk'):140, (2003,'elk'):200}
+        result = score(inputs, outcomes)
+        self.assertEqual(result['elk',1,'a']['errors'], {2002:10})
+        self.assertEqual(result['elk',1,'b']['errors'], {2002:-10})
+        self.assertEqual(score([inputs[0], inputs[-1]], outcomes), {})
+        with self.assertRaises(ValueError):
+            score(inputs + inputs[:1], outcomes)
+
+    def test_invalid_counts_rejected_but_zero_allowed(self):
+        from src.rolling import Prediction
+        for n in (-1, float('nan'), float('inf')):
+            with self.assertRaises(ValueError):
+                score([Prediction(2000,1,'elk','a',n)], {})
+            with self.assertRaises(ValueError):
+                score([Prediction(2000,1,'elk','a',0)], {(2001,'elk'):n})
+        result = score([Prediction(2000,1,'elk','a',0)], {(2001,'elk'):0})
+        self.assertEqual(result['elk',1,'a']['mae'], 0)
