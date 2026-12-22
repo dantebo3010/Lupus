@@ -36,3 +36,18 @@ class AvailabilityTests(unittest.TestCase):
             if row['forecast_eligible']=='yes':
                 self.assertTrue(row['release_source'].startswith('https://'))
                 date.fromisoformat(row['release_date'])
+
+    def test_training_uses_fixed_cutoff_and_exact_values(self):
+        from src.availability import training_inputs
+        baseline = {2014: (2179, 42), 2015: (2119, 50)}
+        row = dict(year='2014', species='wolves', mech_table2='42',
+                   release_date='2015-01-01', release_source='https://example.org',
+                   forecast_eligible='yes')
+        result = list(training_inputs([row], baseline))
+        self.assertEqual([r[-1] for r in result], ['missing', 'released_later'])
+        row['release_date'] = '2014-12-31'
+        self.assertEqual(list(training_inputs([row], baseline))[1][-1], 'eligible')
+        row['mech_table2'] = '41'
+        self.assertEqual(list(training_inputs([row], baseline))[1][-1], 'value_mismatch')
+        with self.assertRaises(ValueError):
+            list(training_inputs([row], {2013: (2287, 34)}))

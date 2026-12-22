@@ -41,3 +41,7 @@ git diff --exit-code -- reports/
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
+
+### Training data availability
+
+The [training input report](../reports/training_availability.csv) checks both populations for each year used by the fixed fit. Every value must agree with the historical input file and have reviewed evidence available by the proposed 31 December 2014 cutoff. Evidence released later cannot validate that fit, even for forecasts made years afterwards. Run `python3 -m src.availability` to rebuild both availability reports. This audit does not refit the model.
