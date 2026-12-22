@@ -60,3 +60,21 @@ class SourceChecks(unittest.TestCase):
         survey = next(r for r in rows('elk.csv') if r['year']=='2019')
         self.assertEqual(round(100*629/(5510-629-214-524), 1),
                          float(survey['range_calves_per_100_cows']))
+
+    def test_harvest_series_are_separate(self):
+        early = rows('early_harvest.csv')
+        self.assertEqual([int(r['winter_end']) for r in early], list(range(1995, 2005)))
+        for r in early:
+            self.assertEqual(bool(r['fall']), bool(r['total']))
+            if r['total']:
+                self.assertEqual(int(r['total']), int(r['fall']) + int(r['winter_or_late']))
+        chart = rows('hd313_harvest.csv')
+        self.assertEqual([int(r['license_year']) for r in chart], list(range(2017, 2023)))
+        for r in chart:
+            for k in ('antlered_approx', 'antlerless_approx'):
+                self.assertEqual(int(r[k]) % 10, 0)
+            self.assertEqual(bool(r['hunters']), bool(r['hunter_days']))
+            if r['hunters']:
+                self.assertGreaterEqual(int(r['hunter_days']), int(r['hunters']))
+        overlap = sum(int(chart[0][k]) for k in ('antlered_approx','antlerless_approx'))
+        self.assertLessEqual(abs(overlap-int(rows('harvest.csv')[-1]['total'])), 10)

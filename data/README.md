@@ -29,3 +29,11 @@ The [2019 helicopter survey, p.1](https://bloximages.chicago2.vip.townnews.com/h
 3. Bear abundance and forage remain unverified. Require seasonal overlap with calf recruitment, northern-range survey effort and detection information for bears, and a consistent spatial mask and cloud coverage for growing-season vegetation. Avoid ecosystem-wide bear totals as local counts.
 
 None of the three new series enters calibration. The kill summaries postdate the last paired baseline observations.
+
+### Harvest seasons · issue #2
+
+[Early records](early_harvest.csv) use the ending year of a two-year season. [Lemke Table 1](https://arc.lib.montana.edu/ojs/index.php/IJS/article/download/3031/2674#page=4) reports fall and winter removals, including some illegal or wounded animals. [Table 32](https://defenders.org/sites/default/files/publications/wolves_and_people_in_yellowstone.pdf#page=56) supplies late harvest alone after 1997. Blank totals are unknown. Its 2003–04 entry of 702 differs from 457 labelled 2004 in the [baseline](harvest.csv). Resolve whether late seasons use licence years or winter endings before joining.
+
+[HD313 estimates](hd313_harvest.csv) are visual readings from the [Montana FWP management plan, printed p. 223](https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/region-3-elk-plan.pdf#page=28). Bars use the 0 and 400 grid lines as anchors. Round to the nearest ten animals. Small differences within a few animals are below chart resolution. Hunter effort is transcribed from the adjacent table for even licence years only. Antler status does not establish age or sex. The 2017 overlap is a scale check only. Avoid adding approximate categories to the exact totals. Tribal treaty harvest falls outside FWP management authority.
+
+Migrating herd members can cross the park boundary during hunting seasons. District harvest therefore cannot be assigned directly to the park population. Retain these data for review until exact annual district records, survey timing and geographic coverage are reconciled.
