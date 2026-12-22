@@ -66,3 +66,7 @@ Use `src.intervals.evaluate_intervals` to compare methods on shared target years
 The interval score equals width plus twice the distance outside the interval divided by one minus the nominal coverage. Lower scores are better. An overly broad interval incurs a width cost even when it covers every observation. Missing observations are excluded. A comparison with no shared observations has undefined metrics.
 
 Before interpreting scenarios, test recovery on synthetic populations with known parameters. Vary observation error (survey detection), process variation (annual demographic shocks) and parameter uncertainty separately. If multiple parameter combinations produce similar predictions, report that ambiguity. A scenario needs a stated baseline, one documented intervention, assumptions about other drivers and evidence independent of the fit. The score evaluates predictive uncertainty only.
+
+### Matched targets
+
+Both scoring functions intersect the target years supplied by the methods present for each species and horizon. Intervals are also grouped by nominal level. Supply each intended method in every comparison group. A completely absent method cannot be inferred from other groups. The point scorer returns signed errors (prediction minus observation) keyed by year. It omits groups without any matched observations. Duplicate forecasts, negative counts and nonfinite values fail validation. A recorded zero remains an observation.

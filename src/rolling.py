@@ -5,6 +5,7 @@ from math import sqrt
 from statistics import mean
 
 from src.availability import check_input, index_records
+from src.scoring import matched_groups
 from src.model import advance, fit
 from src.validate import SPECIES
 
@@ -78,12 +79,16 @@ def forecast(records, start, origins, horizons=(1, 3, 5), calibrate=fit):
 
 def score(predictions, outcomes):
     """Join independently reviewed outcomes keyed by (year, species) after fitting."""
-    errors = {}
-    for p in predictions:
-        actual = outcomes.get((p.origin + p.horizon, p.species))
-        if actual is None:
+    results = {}
+    for key, methods, observed in matched_groups(predictions, outcomes):
+        if not observed:
             continue
-        key = p.species, p.horizon, p.method
-        errors.setdefault(key, []).append(p.predicted - actual)
-    return {key: {'n':len(e), 'mae':mean(map(abs, e)), 'rmse':sqrt(mean(x*x for x in e))}
-            for key,e in errors.items()}
+        for method, by_year in methods.items():
+            errors = {y: by_year[y].predicted - actual for y, actual in observed.items()}
+            results[key + (method,)] = {
+                'n': len(errors),
+                'errors': errors,
+                'mae': mean(map(abs, errors.values())),
+                'rmse': sqrt(mean(x*x for x in errors.values())),
+            }
+    return results
