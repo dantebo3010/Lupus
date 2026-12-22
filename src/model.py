@@ -1,0 +1,54 @@
+"""Wolf and elk dynamics and calibration, independent of data files and reports."""
+from math import exp, isfinite, log
+
+
+def advance(state, params, steps=52):
+    """Advance (elk, wolves) one year using simultaneous per-capita updates."""
+    if type(steps) is not int or steps < 1:
+        raise ValueError('steps must be a positive integer')
+    e, w = state
+    growth, capacity, kills, loss = params
+    if not all(isfinite(x) and x >= 0 for x in (e, w, growth, kills, loss)):
+        raise ValueError('Populations and rates must be finite and nonnegative')
+    if not isfinite(capacity) or capacity <= 0:
+        raise ValueError('Carrying capacity must be finite and positive')
+    for _ in range(steps):
+        rate = kills / (e + 5000)
+        e, w = (e * exp((growth * (1 - e/capacity) - w*rate)/steps),
+                w * exp((.02*rate*e - loss)/steps))
+    return e, w
+
+
+def fit(training):
+    if len(training) < 2 or any(
+        len(pair) != 2 or any(x is None or not isfinite(x) or x <= 0 for x in pair)
+        for pair in training
+    ):
+        raise ValueError('Log-error fitting requires at least two positive population pairs')
+    # Equal weight for proportional errors across species and years.
+    pairs = list(zip(training, training[1:]))
+
+    def objective(p):
+        return sum(log(a/b)**2 for x, y in pairs
+                   for a, b in zip(advance(x, p), y))
+
+    bounds = [(0, .4), (5000, 30000), (0, 40), (0, .6)]
+    def search(start):
+        p = start
+        best = objective(p)
+        for level in range(3, 13):
+            for _ in range(100):
+                previous = best
+                for i, (low, high) in enumerate(bounds):
+                    for sign in (-1, 1):
+                        candidate = p.copy()
+                        candidate[i] = min(high, max(low, p[i]+sign*(high-low)/2**level))
+                        score = objective(candidate)
+                        if score < best:
+                            best, p = score, candidate
+                if previous == best:
+                    break
+        return best, p
+
+    return min(search(p) for p in ([.18,16000,24,.25], [.05,8000,10,.1],
+                                   [.3,25000,35,.45]))[1]

@@ -1,6 +1,7 @@
 """Historical evaluation of the simulator. Python 3, standard library only."""
 import csv
-from math import log, exp, sqrt
+from math import sqrt
+from src.model import advance, fit
 from pathlib import Path
 from statistics import mean
 
@@ -13,46 +14,6 @@ def read_data():
     with (ROOT/'data/northern_range.csv').open() as f:
         return {int(r['year']): tuple(int(r[s]) if r[s] else None for s in SPECIES)
                 for r in csv.DictReader(f)}
-
-
-def advance(state, params):
-    e, w = state
-    growth, capacity, kills, loss = params
-    for _ in range(52):
-        rate = kills / (e + 5000)
-        e, w = (e * exp((growth * (1 - e/capacity) - w*rate)/52),
-                w * exp((.02*rate*e - loss)/52))
-    return e, w
-
-
-def fit(training):
-    # Equal weight for proportional errors across species and years.
-    pairs = list(zip(training, training[1:]))
-
-    def objective(p):
-        return sum(log(a/b)**2 for x, y in pairs
-                   for a, b in zip(advance(x, p), y))
-
-    bounds = [(0, .4), (5000, 30000), (0, 40), (0, .6)]
-    def search(start):
-        p = start
-        best = objective(p)
-        for level in range(3, 13):
-            for _ in range(100):
-                previous = best
-                for i, (low, high) in enumerate(bounds):
-                    for sign in (-1, 1):
-                        candidate = p.copy()
-                        candidate[i] = min(high, max(low, p[i]+sign*(high-low)/2**level))
-                        score = objective(candidate)
-                        if score < best:
-                            best, p = score, candidate
-                if previous == best:
-                    break
-        return best, p
-
-    return min(search(p) for p in ([.18,16000,24,.25], [.05,8000,10,.1],
-                                   [.3,25000,35,.45]))[1]
 
 
 def evaluate(data, params):
