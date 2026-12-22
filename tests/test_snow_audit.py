@@ -32,3 +32,13 @@ class SnowAuditTests(unittest.TestCase):
         winter = records[11]
         self.assertEqual(winter['gardiner_presumed_zero'], '13')
         self.assertTrue(all(winter[s+'_mm']=='' for s in STATIONS))
+
+    def test_rebuild_and_detect_changed_source(self):
+        import json
+        from src.snow_audit import SNAPSHOT, rebuild
+        payload = json.loads(SNAPSHOT.read_text())
+        rebuilt = [{k:str(v) for k,v in row.items()} for row in rebuild(payload)]
+        self.assertEqual(rebuilt, rows('snow_comparison.csv'))
+        payload[STATIONS['tower']]['records'].pop()
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            rebuild(payload)

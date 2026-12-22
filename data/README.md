@@ -40,10 +40,14 @@ Migrating herd members can cross the park boundary during hunting seasons. Distr
 
 ### Winter coverage sensitivity · issue #5
 
-Run `python3 -m src.snow_audit` to refresh [snow coverage and paired differences](snow_comparison.csv) from NOAA. [Station metadata](https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt) places [Mammoth](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly) at 1,890.7 m, [Tower Falls](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489025.dly) at 1,912.6 m and [Gardiner](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00243378.dly) at 1,607.8 m. These elevations do not establish historical station continuity.
+Run `python3 -m src.snow_audit` to rebuild [snow coverage and paired differences](snow_comparison.csv) from NOAA. [Station metadata](https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt) places [Mammoth](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly) at 1,890.7 m, [Tower Falls](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489025.dly) at 1,912.6 m and [Gardiner](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00243378.dly) at 1,607.8 m. These elevations do not establish historical station continuity.
 
 [NOAA flags](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) distinguish measured traces (T, retain numeric depth) from missing values presumed zero (P, exclude in this sensitivity check). Reject negative or quality-flagged depths. Compare only SNWD in mm. No multi-day precipitation or snowfall accumulation is treated as snow depth.
 
 December through March winters are labelled by ending year. Require 90% coverage for each mean and separately for matched-day differences. In winter 2006 Mammoth has 85 usable days, Tower 90 and Gardiner 107 after excluding 13 presumed zeros. All fall short of 109 days. Across 1995–2025 Tower has 28 qualifying paired winters with a mean difference of +198.4 mm relative to Mammoth. Gardiner has five, averaging −123.0 mm. Each winter receives equal weight. Coverage and geography differ, so keep the stations separate.
 
 The existing retrospective analysis uses Mammoth winter t for year t+1. Verify publication timing and station changes before applying that lag prospectively. Existing climate files retain their original handling of presumed zeros.
+
+[Archived snow records](snow_records.json) contain 331 monthly fixed-width SNWD rows from [Menne et al., GHCN-Daily, NOAA NCEI](https://doi.org/10.7289/V5D21VHZ), accessed 22 December 2026. Each station includes its source URL and a SHA-256 digest of its selected ASCII rows joined with LF including the final newline. Rows preserve measurement and quality flags. Absent months remain absent. The digest checks the subset rather than the entire upstream file.
+
+Default builds are offline. To refresh, download each listed source under its original station filename into one directory, then run `python3 -m src.snow_audit --refresh-from DIRECTORY --accessed YYYY-MM-DD` with the actual retrieval date. Review changes to flags, coverage and station metadata alongside the regenerated comparison before committing.
