@@ -8,7 +8,7 @@ Score mean absolute error separately for each species on identical target years.
 
 ## How to read the ledger
 
-[Audit CSV](audit.csv) covers both species for 1995–2025. The reference column comes from [Mech Table 2](https://doi.org/10.1002/wlb3.01358) via the original project CSV. Source links are [NPS annual reports](https://www.nps.gov/yell/learn/science-publications-reports.htm). Page fragments use PDF page numbers. Links without page fragments are search leads only. Dates and areas describe comparators. A blank comparator means no tabulated or narrative comparison has been recorded. Chart estimates have separate columns. The 2024–25 rows extend the audit only.
+[Audit CSV](audit.csv) covers both species for 1995–2025. The reference column comes from [Mech Table 2](https://doi.org/10.1002/wlb3.01358) via the original project CSV. Other than the Tallian comparison below, source links are [NPS annual reports](https://www.nps.gov/yell/learn/science-publications-reports.htm). Page fragments use PDF page numbers. Links without page fragments are search leads only. Dates and areas describe comparators. A blank comparator means no tabulated or narrative comparison has been recorded. Chart estimates have separate columns. The 2024–25 rows extend the audit only.
 
 Matching numbers alone do not verify identical spatial definitions or rule out retrospective revisions. Release dates, quantitative uncertainty and processing of the reference indices remain unresolved. All eligibility decisions await review. No model inputs have changed.
 
@@ -34,3 +34,12 @@ The [2015 NPS report, Figure 2, note b](https://www.nps.gov/yell/upload/WOLF-REP
 2. Obtain sector-level elk trend surveys and the Yellowstone Center for Resources processing notes for Table 2. Record any detection correction, smoothing window, interpolation or future-year dependency. Do not infer processing from the numerical pattern.
 3. Establish first usable release dates, observation uncertainty and applicable boundaries. Retain the historical experiments as retrospective comparisons until then.
 4. A second reviewer should independently transcribe discrepancies, document the resolution and agree the forecast cutoff before refitting.
+
+## Elk survey comparison, 1995–2015
+
+[Tallian et al. (2017), Table S1](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=17) separates whole-herd and park values before and after correction for detection. The [comparison file](elk_survey_comparison.csv) retains all four columns. The ledger uses the park column before correction. Neither park series matches Mech in any of the 21 same-labelled years. This comparison alone cannot establish which series is more accurate.
+
+- [Appendix S1](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=13) uses the entire series to estimate 1996, 1997, 2006 and 2014. Exclude those estimates from independent validation and from historical predictors. The extra 1997 gap relative to the NPS list needs reconciliation.
+- Some park shares and detection adjustments use neighbouring years. Even a dated survey can have a derived park value. Obtain the year-specific processing history before admitting any of these predictors.
+- Dates follow the paper's US format. Winter 1995 includes a December 1994 survey. The 1999 row lists both January 1998 and February 1999. Check the original logs before assigning dates. Blank dates indicate interpolation.
+- These findings apply to Tallian's series only. Mech's processing and the first availability of the underlying records remain unknown. The comparison is for review only and does not feed the model.
