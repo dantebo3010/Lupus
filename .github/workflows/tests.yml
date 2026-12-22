@@ -1,8 +1,9 @@
 name: Tests
 on:
+  workflow_dispatch:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "audit/**"]
 
 permissions:
   contents: read
@@ -27,3 +28,18 @@ jobs:
         with:
           node-version: '24'
       - run: node tests/test.mjs
+
+  reports:
+    name: Rebuild reports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Regenerate both analyses from the versioned inputs
+        run: |
+          python -m src.validate
+          python -m src.drivers
+          git diff --exit-code -- reports/
+          test -z "$(git ls-files --others --exclude-standard reports/)"
