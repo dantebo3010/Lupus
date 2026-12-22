@@ -80,3 +80,23 @@ class AuditChecks(unittest.TestCase):
         interpolated = {r['winter_year'] for r in rows('elk_survey_comparison.csv')
                         if r['basis']=='full_series_interpolation'}
         self.assertEqual(missing, interpolated)
+
+    def test_district_years_and_sector_crosscheck(self):
+        reports = {int(r['report_year']): r for r in rows('elk_hd313_counts.csv')}
+        self.assertEqual(set(reports), {2020, 2021, 2022, 2023})
+        self.assertEqual({r['district'] for r in reports.values()}, {'313'})
+        self.assertEqual(reports[2020]['count_year'], '2018')
+        self.assertEqual(reports[2020]['observed_elk'], '5738')
+        counts = {int(r['count_year']): int(r['observed_elk']) for r in reports.values()}
+        self.assertNotIn(2020, counts)
+        self.assertEqual(round(sum(counts[y] for y in (2021, 2022, 2023))/3),
+                         int(reports[2023]['three_year_average']))
+        audit = {int(r['year']): r for r in rows('audit.csv') if r['species']=='elk'}
+        self.assertEqual(audit[2020]['comparator'], '')
+        self.assertEqual(audit[2021]['comparator_area'], 'Montana HD313')
+        self.assertEqual(int(audit[2021]['comparator']), counts[2021])
+        self.assertEqual(audit[2021]['reconciliation'], 'different_scope')
+        flight = next(r for r in rows('elk_sectors.csv') if r['winter_year']=='2023')
+        self.assertEqual(flight['outside_date'], '2022-12-16')
+        self.assertEqual(int(flight['outside']), counts[2023])
+        self.assertNotEqual(int(flight['outside']), counts[2022])
