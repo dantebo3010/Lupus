@@ -37,6 +37,7 @@ node tests/test.mjs
 python3 -m src.validate
 python3 -m src.drivers
 python3 -m src.availability
+python3 -m src.survey_calendar
 git diff --exit-code -- reports/
 ```
 

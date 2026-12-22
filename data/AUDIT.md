@@ -59,3 +59,7 @@ Run `python3 -m src.availability` to rebuild the [input review](../reports/avail
 In the ledger, `release_date` and `release_source` record a verified public release of the **exact reference value** (ISO date and evidence URL). The comparator's observation date and source cannot establish this on their own. Set `forecast_eligible` to `yes` only after reviewing timing, geographic scope, processing and dependencies on later years. A pending row always stays out of the verified set.
 
 The existing model results remain retrospective. The check does not substitute delayed inputs, change fitted parameters or erase the original comparisons.
+
+## Survey calendar
+
+[Flight windows](../reports/survey_calendar.csv) cover the 1995–2015 comparison study. December belongs to the next winter year. January through March belong to the current winter year. This is a convention for checking this study only. It does not define the Mech index year. Where sector dates differ, the report shows the agency dates and links to their source. Dates remain blank for interpolated winters. Flight dates cannot substitute for release dates.
