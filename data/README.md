@@ -28,7 +28,7 @@ The [2019 helicopter survey, p.1](https://bloximages.chicago2.vip.townnews.com/h
 2. [Cougar estimates](https://www.nps.gov/yell/learn/upload/2025-YELL-Wolf-Cougar-Elk-Project-Annual-Report-508.pdf#page=2) combine camera detections and telemetry. The 34–46 range for 2021–24 represents multiple years in the northern study area. Do not repeat a midpoint as four observations.
 3. Bear abundance and forage remain unverified. Require seasonal overlap with calf recruitment, northern-range survey effort and detection information for bears, and a consistent spatial mask and cloud coverage for growing-season vegetation. Avoid ecosystem-wide bear totals as local counts.
 
-None of the three new series enters calibration. The kill summaries postdate the last paired baseline observations.
+These records remain outside calibration. See the [seasonal comparison notes](PREY.md) before joining records.
 
 ### Harvest seasons · issue #2
 
