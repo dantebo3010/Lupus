@@ -1,6 +1,6 @@
 import csv
 import unittest
-from drivers import ROOT, experiment, read_data, series
+from src.drivers import ROOT, experiment, read_data, series
 
 
 class DriverTest(unittest.TestCase):
@@ -9,7 +9,7 @@ class DriverTest(unittest.TestCase):
         harvest = series('harvest.csv', 'total')
         self.assertNotIn(2006, snow)
         self.assertEqual(len(snow), 27)
-        with (ROOT/'harvest.csv').open() as f:
+        with (ROOT/'data/harvest.csv').open() as f:
             for r in csv.DictReader(f):
                 self.assertEqual(int(r['late'])+int(r['general']), int(r['total']))
         data = read_data()
