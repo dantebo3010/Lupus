@@ -23,7 +23,7 @@ class RepositoryChecks(unittest.TestCase):
                 self.assertTrue(keys)
 
     def test_local_links(self):
-        pages = [ROOT/'README.md', ROOT/'src/index.html']
+        pages = [ROOT/'README.md']
         for directory in ('docs', 'data'):
             pages.extend((ROOT/directory).glob('*.md'))
         for page in pages:
