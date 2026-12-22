@@ -1,28 +1,15 @@
-# Yellowstone wolves and elk
+# LUPUS
 
-[Data review and source notes](data/README.md)
-[Research roadmap](ROADMAP.md) · [Winter and hunting experiment](drivers.html)
-Open [the simulator](index.html) directly in a browser. No installation or internet connection is needed. Try changing only starting wolf numbers. Does doubling them double the reduction in elk after 10 years? Download each run and compare year 10 against the no-wolf column. Record slider settings alongside each CSV.
+To what extent can a mathematical predator–prey model incorporating biological interactions, environmental variability and human activity explain historical population dynamics, accurately predict future population changes, and simulate alternative ecological scenarios for wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range?
 
-## Model assumptions
+Open [the simulator](src/index.html) in a browser. The model is exploratory and the population data are under review.
 
-E and W are elk and wolf abundances. Time is in years. The model takes 52 steps a year, holding each population's per capita rate constant during a step.
+[Methods](docs/METHODS.md) · [Data audit](data/AUDIT.md) · [Roadmap](docs/ROADMAP.md)
 
-- Each wolf kills q = m E / (E + 5000) elk per year. At 5,000 elk the kill rate is half its maximum m.
-- Elk change at dE/dt = r E (1 − E/K) − q W. Growth slows as elk approach carrying capacity K.
-- Wolves change at dW/dt = W (0.02 q − loss). The model assumes one additional wolf per 50 elk killed. Loss is a continuous annual rate.
-- The comparison sets W to zero and keeps every other input identical.
+## Structure
 
-All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. There is no migration, hunting, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
-
-## Historical test
-
-Open [the report](validation.html) or run `python3 validate.py` to regenerate it and [the forecasts](predictions.csv). No packages required. The browser sliders remain independent exploratory settings.
-
-[Input data](northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
-
-The Python model uses the simulator's same 52 steps and two fixed constants. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within slider limits, minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
-
-Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
-
-Run `node test.mjs` to check simulator behavior and `python3 -m unittest` for historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
+- `src/` — simulator, models and data collection
+- `data/` — observations, sources and audit records
+- `reports/` — generated forecasts and comparisons
+- `tests/` — Python and JavaScript checks
+- `docs/` — methods and research plan

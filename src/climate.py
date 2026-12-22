@@ -3,7 +3,7 @@ import calendar
 import csv
 from pathlib import Path
 from urllib.request import urlopen
-from winter import URL
+from src.winter import URL
 
 FIELDS = ('TMIN', 'TMAX', 'PRCP', 'SNWD')
 
@@ -38,7 +38,7 @@ def summarize(lines):
 if __name__ == '__main__':
     with urlopen(URL, timeout=40) as f:
         rows = list(summarize(f.read().decode('ascii').splitlines()))
-    with Path(__file__).with_name('data').joinpath('climate.csv').open('w', newline='') as f:
+    with Path(__file__).resolve().parents[1].joinpath('data').joinpath('climate.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['year','days','tmin_days','mean_min_c','tmax_days','mean_max_c',
                          'prcp_days','precip_mm','snow_days','mean_depth_mm'])

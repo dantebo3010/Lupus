@@ -4,13 +4,13 @@ from math import log, exp, sqrt
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CUTOFF = 2014
 SPECIES = ('elk', 'wolves')
 
 
 def read_data():
-    with (ROOT/'northern_range.csv').open() as f:
+    with (ROOT/'data/northern_range.csv').open() as f:
         return {int(r['year']): tuple(int(r[s]) if r[s] else None for s in SPECIES)
                 for r in csv.DictReader(f)}
 
@@ -81,7 +81,7 @@ def main():
     print('growth, capacity, kills, loss', params)
     rows = evaluate(data, params)
     methods = ['one_year', 'previous_count', 'from_2014', 'constant_2014']
-    with (ROOT/'predictions.csv').open('w', newline='') as f:
+    with (ROOT/'reports/predictions.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['year','species','published',*methods])
         writer.writerows(rows)
@@ -135,7 +135,7 @@ h3{margin:12px 0 0}p{margin:6px 0}
     page += '<details><summary>Fitted simulator parameters</summary>'
     for label, value in zip(['Elk growth','Capacity','Maximum kills','Wolf loss'], params):
         page += f'<p>{label} = {value:.5g}</p>'
-    (ROOT/'validation.html').write_text(page+'</details></body></html>', encoding='utf8')
+    (ROOT/'reports/validation.html').write_text(page+'</details></body></html>', encoding='utf8')
 
 
 if __name__ == '__main__':

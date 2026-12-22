@@ -1,5 +1,5 @@
 import unittest
-import validate as v
+from src import validate as v
 
 
 class HistoricalTest(unittest.TestCase):

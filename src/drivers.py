@@ -2,11 +2,11 @@
 import csv
 from math import exp, log
 from statistics import mean, pstdev
-from validate import ROOT, SPECIES, CUTOFF, advance, fit, read_data
+from src.validate import ROOT, SPECIES, CUTOFF, advance, fit, read_data
 
 
 def series(file, field):
-    with (ROOT/file).open() as f:
+    with (ROOT/'data'/file).open() as f:
         return {int(r['year']): float(r[field]) for r in csv.DictReader(f) if r[field]}
 
 
@@ -53,7 +53,7 @@ def experiment(data, snow, hunt):
 
 def main():
     rows = list(experiment(read_data(), series('winter.csv','snow_mm'), series('harvest.csv','total')))
-    with (ROOT/'driver_predictions.csv').open('w', newline='') as f:
+    with (ROOT/'reports/driver_predictions.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['window','species','year','method','published','forecast','absolute_error'])
         writer.writerows(rows)
@@ -86,7 +86,7 @@ h3{margin-bottom:4px}@media(max-width:510px){section{grid-template-columns:1fr}}
 Bias only corrects their average log error. Snow, harvest and both include that correction.
 Each window fits corrections separately using only pre-2015 outcomes.</p>
 <p>Four paired years give limited evidence. Snow is a single-station proxy and harvest covers a wider herd.</p></body></html>"""
-    (ROOT/'drivers.html').write_text(page, encoding='utf8')
+    (ROOT/'reports/drivers.html').write_text(page, encoding='utf8')
 
 
 if __name__ == '__main__':

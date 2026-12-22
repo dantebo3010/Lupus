@@ -1,16 +1,16 @@
 # Lupus | Yellowstone research plan
 
-## First research question
+## First prediction test
 
 Can the previous year's Northern Range wolf and elk indices plus available winter and harvest information predict next year's published indices better than repeating the latest values? Treat causal questions about wolf reintroduction as a separate study requiring a defensible counterfactual.
 
 ## First experiment completed
 
-Run `python3 drivers.py` offline to rebuild [the comparison](drivers.html) and [year-by-year predictions](driver_predictions.csv). Run `python3 -B -m unittest` for checks. Python 3.10+ needs no third-party packages.
+Run `python3 -m src.drivers` offline to rebuild [the comparison](../reports/drivers.html) and [year-by-year predictions](../reports/driver_predictions.csv). Run `python3 -B -m unittest` for checks. Python 3.10+ needs no third-party packages.
 
-- [Population series](northern_range.csv) from [Mech 2024, Table 2](https://doi.org/10.1002/wlb3.01358). See [baseline methods](README.md). Treat published annual values as indices until raw survey methods and any smoothing are verified.
-- [Snow series](winter.csv) from [NOAA Mammoth USC00489905](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly). Run `python3 winter.py` to refresh and inspect changes before replacing the snapshot. [GHCN format](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt). Mean daily snow depth in mm from December through March ending in year t. Reject negative and quality-flagged values. Require 90% coverage. Winter 2006 has 85/121 days and is excluded from corrections. One station misses elevation and spatial variation.
-- [Harvest series](harvest.csv) transcribed from [Northern Yellowstone classification survey 2019, Table 4](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4). General and late season elk harvest totals for 2004–2017. Missing later values are unknown. This broader herd includes migrants outside the park. Subtracting those kills directly from the park index could double count mortality or assign it to the wrong animals.
+- [Population series](../data/northern_range.csv) from [Mech 2024, Table 2](https://doi.org/10.1002/wlb3.01358). See [baseline methods](METHODS.md). Treat published annual values as indices until raw survey methods and any smoothing are verified.
+- [Snow series](../data/winter.csv) from [NOAA Mammoth USC00489905](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly). Run `python3 -m src.winter` to refresh and inspect changes before replacing the snapshot. [GHCN format](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt). Mean daily snow depth in mm from December through March ending in year t. Reject negative and quality-flagged values. Require 90% coverage. Winter 2006 has 85/121 days and is excluded from corrections. One station misses elevation and spatial variation.
+- [Harvest series](../data/harvest.csv) transcribed from [Northern Yellowstone classification survey 2019, Table 4](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4). General and late season elk harvest totals for 2004–2017. Missing later values are unknown. This broader herd includes migrants outside the park. Subtracting those kills directly from the park index could double count mortality or assign it to the wrong animals.
 
 For forecast year t+1 use counts, winter ending and harvest labelled t. This tests lagged predictive information. Report release dates remain unverified, so the experiment is retrospective. It does not test the effect of snow during the forecast year.
 
