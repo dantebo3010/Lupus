@@ -26,3 +26,17 @@ Predictions start in 2015. One-year predictions use the previous published pair.
 Run `node tests/test.mjs` to check simulator behavior and `python3 -m unittest` for historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/drivers.html) and [data source notes](../data/README.md).
+
+## Continuous integration
+
+GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14 and Node 24. The report check uses the committed observations and needs no network access.
+
+```sh
+python3 -m unittest discover -v
+node tests/test.mjs
+python3 -m src.validate
+python3 -m src.drivers
+git diff --exit-code -- reports/
+```
+
+Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.

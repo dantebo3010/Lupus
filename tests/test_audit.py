@@ -14,7 +14,8 @@ class AuditChecks(unittest.TestCase):
             self.assertEqual(r['mech_table2'], expected)
             if r['comparator']:
                 self.assertIn('#page=', r['source'])
-                self.assertTrue(r['observed'] and r['method'] and r['comparator_area'])
+                self.assertTrue(r['method'] and r['comparator_area'])
+                self.assertEqual(bool(r['observed']), r['reconciliation'] != 'interpolated_comparator')
             if r['reconciliation'] == 'numeric_match':
                 self.assertEqual(expected, r['comparator'])
             if r['release_date'] == 'unknown':
@@ -31,3 +32,51 @@ class AuditChecks(unittest.TestCase):
         self.assertEqual([int(r['year']) for r in chart
                           if r['comparator'] and r['comparator'] != r['early_winter_approx']],
                          [2000, 2001, 2008])
+
+    def test_elk_comparison(self):
+        comparison = rows('elk_survey_comparison.csv')
+        self.assertEqual([int(r['winter_year']) for r in comparison], list(range(1995, 2016)))
+        audit = {r['year']:r for r in rows('audit.csv') if r['species']=='elk'}
+        for r in comparison:
+            y = r['winter_year']
+            gap = int(y) in (1996, 1997, 2006, 2014)
+            self.assertEqual(r['basis']=='full_series_interpolation', gap)
+            self.assertEqual(bool(r['survey_dates_as_printed']), not gap)
+            self.assertEqual(audit[y]['comparator'], r['park'])
+            self.assertEqual(audit[y]['observed'], r['survey_dates_as_printed'])
+            self.assertLessEqual(int(r['park']), int(r['total']))
+            self.assertLessEqual(int(r['corrected_park']), int(r['corrected_total']))
+            if gap:
+                self.assertEqual(audit[y]['reconciliation'], 'interpolated_comparator')
+                self.assertNotEqual(audit[y]['forecast_eligible'], 'yes')
+
+    def test_pack_reconstructions(self):
+        packs = rows('wolf_packs.csv')
+        self.assertEqual(len({(p['year'], p['group']) for p in packs}), len(packs))
+        totals = {}
+        for p in packs:
+            self.assertGreater(int(p['size']), 0)
+            self.assertIn('#page=', p['source'])
+            year = int(p['year'])
+            totals[year] = totals.get(year, 0) + int(p['size'])
+        reference = {int(r['year']): int(r['wolves']) for r in rows('northern_range.csv')}
+        self.assertEqual(set(totals), {1995,1996,1997,1998,1999,2000,2001,2008,2014})
+        differences = {y: n-reference[y] for y,n in totals.items() if n != reference[y]}
+        self.assertEqual(differences, {1996: 1, 2008: -1, 2014: -3})
+
+    def test_elk_sector_evidence(self):
+        from datetime import date
+        sectors = rows('elk_sectors.csv')
+        self.assertEqual([r['winter_year'] for r in sectors], ['1999', '2023'])
+        for row in sectors:
+            for key in ('inside_date','outside_date'):
+                d = date.fromisoformat(row[key])
+                self.assertEqual(d.year + (d.month == 12), int(row['winter_year']))
+            gap = int(row['total']) - int(row['inside']) - int(row['outside'])
+            self.assertEqual(gap, 180 if row['winter_year']=='2023' else 0)
+        self.assertEqual(sectors[0]['inside_date'], '1999-01-30')
+        self.assertEqual(sectors[0]['outside_date'], '1999-02-11')
+        missing = {r['winter'].split('-')[1] for r in rows('elk_winters.csv')}
+        interpolated = {r['winter_year'] for r in rows('elk_survey_comparison.csv')
+                        if r['basis']=='full_series_interpolation'}
+        self.assertEqual(missing, interpolated)
