@@ -14,16 +14,30 @@ Matching numbers alone do not verify identical spatial definitions or rule out r
 
 ## Early-winter wolf estimates
 
-[Figure 1 of the 2014 NPS report](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=2) shows early-winter counts for 1995–2014. All 20 Northern Range bars agree with the reference to the nearest wolf, including the three disputed years. The figure may share underlying records with Mech. This establishes numerical consistency only. Separate pack checks follow below.
+[Figure 1 of the 2014 NPS report](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=2) shows early-winter counts for 1995–2014. All 20 Northern Range bars agree with the reference to the nearest wolf, including years with conflicting pack totals. The figure may share underlying records with Mech. This establishes numerical consistency only. Separate pack checks follow below.
 
 For reproducibility, the PDF plot spans 326 drawing units for 200 wolves. Read the middle series of bars in year order, counting each filled and outlined rectangle once. The ledger preserves those heights and the rounded result of multiplying by 200/326. Treat a one-wolf difference cautiously because the chart has limited resolution. Do not overwrite annual totals with chart readings.
+
+## Earlier NPS wolf charts
+
+The [printed labels](wolf_charts.csv) in [2001 Fig. 5](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=12) and [2002 Fig. 6](https://www.nps.gov/yell/learn/nature/upload/wolfrpt02.pdf#page=12) agree in all seven shared years. Compared with the 2014 chart, the older northern labels are higher in 1996 (+5), 1998 (+6), 1999 (+9), 2000 (+7), 2001 (+7) and 2002 (+6). The older figures give annual labels without exact census dates. No revision rule is given.
+
+- In 2000 and 2001 the 2001 narrative's regional estimates sum to about 124 and 138, above the plotted park totals of 119 and 132. The 2002 account retains 77 northern wolves for 2001 but gives 55 elsewhere instead of 61, consistent with 132.
+- For 2002, **the same page gives two northern values**. Figure 6 shows 84. The text gives 78 plus 70 elsewhere, totaling 148 as in the figure. The ledger's numeric match refers only to the text.
+
+## What the territory maps establish
+
+- [1996 Fig. 1](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf#page=8) locates Rose Creek, Druid Peak and Leopold in the north. In that order, [Table 6](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf#page=19) lists 11, 5 and 5 during mid-November to mid-December monitoring. The [31 December roster](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf#page=7) lists 10, 5 and 5, including the pups marked with question marks. Neither sum reproduces 24 or 19.
+- The [2000](https://www.nps.gov/yell/learn/nature/upload/Wolfrpt00.pdf#page=7) and [2001](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=7) maps place Swan Lake in the northwest and show Tower in 2001. The [2001 table](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=8) places Tower disperser 192M in central Yellowstone. Pack origin alone cannot locate a disperser at census time.
+- The [2008 kernel map](https://www.nps.gov/yell/learn/nature/upload/wolf-ar-2008.pdf#page=8) shows core use areas. The [late-year account](https://www.nps.gov/yell/learn/nature/upload/wolf-ar-2008.pdf#page=10) describes temporary associations. Retain the explicit December categories for 527F, 471F and non-pack wolves even where map labels differ.
+- [2014 Fig. 4](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=5) shows 911M near Junction Butte, 755M farther south and Canyon extending southwest. The [31 December 2015 table](https://www.nps.gov/yell/upload/WOLF-REPORT-2015-WEB-_R.PDF#page=2) places Canyon outside the northern group. Neither the map nor next year's classification establishes the 2014 coding.
 
 ## Wolf pack reconciliation
 
 The [pack ledger](wolf_packs.csv) lists each component and its PDF page. Except for the explicitly grouped 2008 table, these are candidate geographic groupings. An arithmetic match cannot establish the original authors’ inclusion rules.
 
 - **1995–1999.** The three founding packs total 21 in 1995. Table 6 also includes a solitary wolf in its monitoring total of 22. The [1997 report, p.19](https://www.nps.gov/yell/learn/nature/upload/wolf97.pdf#page=19) names Rose Creek, Leopold and Druid Peak as Northern Range packs. Applying that grouping to 1996–99 gives 20, 32, 42 and 35. Only 1996 differs from the reference, by one. The 1996 sizes come from the retrospective December column on p.8.
-- **2000–2001.** Including Swan Lake, then Tower in 2001, yields 65 and 70. These reproduce the later chart and Table 2. The [2001 narrative, p.12](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=12) reports approximately 72 and 77. Keep both series pending confirmation of which additional wolves were counted.
+- **2000–2001.** Including Swan Lake, then Tower in 2001, yields 65 and 70. These reproduce the later chart and Table 2. The [2001 narrative, p.12](https://www.nps.gov/yell/learn/nature/upload/wolfrpt01.pdf#page=12) reports approximately 72 and 77. Keep both series pending confirmation of scope and timing.
 - **2008.** The December table sums to 56 including six non-pack wolves. The early-winter chart gives about 57. Keep the series distinct. Timing alone does not prove why they differ.
 - **2014.** Four packs account for 39 wolves and all 17 northern pups. Both Canyon and 755M have three adults on [page 6](https://www.nps.gov/yell/learn/nature/upload/2014-wolf-report.pdf#page=6). Neither can be assigned from the three-wolf shortfall alone.
 
