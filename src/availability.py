@@ -2,7 +2,7 @@
 import csv
 from datetime import date
 
-from src.validate import ROOT, SPECIES, CUTOFF
+from src.validate import ROOT, SPECIES, CUTOFF, read_data
 
 # Publication date of the compilation only. Earlier releases need separate evidence.
 TABLE_PUBLISHED = date(2024, 10, 14)
@@ -28,13 +28,36 @@ def check_input(row, cutoff):
     return 'eligible'
 
 
-def assess(records):
+def index_records(records):
     by_year = {}
     for row in records:
         key = int(row['year']), row['species']
         if key in by_year:
             raise ValueError(f'Duplicate audit entry {key}')
         by_year[key] = row
+    return by_year
+
+
+def training_inputs(records, baseline):
+    """The fixed model was fitted once, before the first held-out year."""
+    indexed = index_records(records)
+    cutoff = date(CUTOFF, 12, 31)
+    for year in range(min(baseline), CUTOFF + 1):
+        if year not in baseline:
+            raise ValueError(f'Missing training year {year}')
+        for species, value in zip(SPECIES, baseline[year], strict=True):
+            row = indexed.get((year, species))
+            if row is None or value is None or not row['mech_table2']:
+                status = 'missing'
+            elif int(row['mech_table2']) != value:
+                status = 'value_mismatch'
+            else:
+                status = check_input(row, cutoff)
+            yield year, species, value, cutoff, status
+
+
+def assess(records):
+    by_year = index_records(records)
     for year in sorted({y for y, _ in by_year if y > CUTOFF}):
         if not any(by_year[year, s]['mech_table2'] for s in SPECIES):
             continue
@@ -46,7 +69,15 @@ def assess(records):
 
 def main():
     with (ROOT/'data/audit.csv').open(newline='') as f:
-        results = list(assess(csv.DictReader(f)))
+        records = list(csv.DictReader(f))
+    results = list(assess(records))
+    training = list(training_inputs(records, read_data()))
+    with (ROOT/'reports/training_availability.csv').open('w', newline='') as f:
+        writer = csv.writer(f, lineterminator='\n')
+        writer.writerow(['year','species','baseline_value','proposed_cutoff','status'])
+        writer.writerows(training)
+    verified = sum(r[-1] == 'eligible' for r in training)
+    print(f'Training records verified by the fixed cutoff: {verified}/{len(training)}')
     with (ROOT/'reports/availability.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['forecast_year','proposed_cutoff','input_species','input_value','status'])
