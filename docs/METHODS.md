@@ -56,3 +56,13 @@ Run `python3 -m unittest tests.test_rolling -v` for synthetic examples. The orig
 3. Supply independently reviewed outcomes to `score(predictions, outcomes)` using (target year, species) keys. Missing outcomes are skipped for every method. Report sample size, MAE and RMSE separately by species and horizon. Overlapping forecast windows share data and should not be treated as independent replicates.
 
 The input ledger records a single value per species and year. Historical revisions require separate dated snapshots before evaluating forecasts as they would have been issued in real time.
+
+### Proposed uncertainty protocol
+
+For [issue #17](https://github.com/oakb1ack/Lupus/issues/17), evaluate central 80% and 95% prediction intervals for published counts at each horizon. Choose the method for generating intervals using training data alone. Freeze that choice before opening held-out outcomes. The current implementation scores supplied intervals only.
+
+Use `src.intervals.evaluate_intervals` to compare methods on shared target years within each species, horizon and level. Report those years, sample size, inclusive coverage, mean width and mean interval score. A single observation changes empirical coverage by 1/n. Avoid claims of calibration from a handful of years.
+
+The interval score equals width plus twice the distance outside the interval divided by one minus the nominal coverage. Lower scores are better. An overly broad interval incurs a width cost even when it covers every observation. Missing observations are excluded. A comparison with no shared observations has undefined metrics.
+
+Before interpreting scenarios, test recovery on synthetic populations with known parameters. Vary observation error (survey detection), process variation (annual demographic shocks) and parameter uncertainty separately. If multiple parameter combinations produce similar predictions, report that ambiguity. A scenario needs a stated baseline, one documented intervention, assumptions about other drivers and evidence independent of the fit. The score evaluates predictive uncertainty only.
