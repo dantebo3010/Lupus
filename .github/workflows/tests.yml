@@ -46,5 +46,7 @@ jobs:
           python -m src.drivers
           python -m src.availability
           python -m src.survey_calendar
+          python -m src.snow_audit
+          git diff --exit-code -- data/snow_comparison.csv
           git diff --exit-code -- reports/
           test -z "$(git ls-files --others --exclude-standard reports/)"
