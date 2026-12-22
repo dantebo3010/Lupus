@@ -1,7 +1,5 @@
 # Model and validation methods
 
-Open [the simulator](../src/index.html) directly in a browser. No installation or internet connection is needed. Try changing only starting wolf numbers. Does doubling them double the reduction in elk after 10 years? Download each run and compare year 10 against the no-wolf column. Record slider settings alongside each CSV.
-
 ## Model assumptions
 
 E and W are elk and wolf abundances. Time is in years. The model takes 52 steps a year, holding each population's per capita rate constant during a step.
@@ -15,25 +13,24 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 ## Historical test
 
-Open [the report](../reports/validation.html) or run `python3 -m src.validate` to regenerate it and [the forecasts](../reports/predictions.csv). No packages required. The browser sliders remain independent exploratory settings.
+Open [the report](../reports/validation.html) or run `python3 -m src.validate` to regenerate it and [the forecasts](../reports/predictions.csv). No packages required.
 
 [Input data](../data/northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
 
-The Python model uses the simulator's same 52 steps and two fixed constants. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within slider limits, minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
-Run `node tests/test.mjs` to check simulator behavior and `python3 -m unittest` for historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
+Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/drivers.html) and [data source notes](../data/README.md).
 
 ## Continuous integration
 
-GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14 and Node 24. The report check uses the committed observations and needs no network access.
+GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14. The report check uses the committed observations and needs no network access.
 
 ```sh
 python3 -m unittest discover -v
-node tests/test.mjs
 python3 -m src.validate
 python3 -m src.drivers
 python3 -m src.availability

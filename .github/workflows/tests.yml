@@ -19,19 +19,6 @@ jobs:
           python-version: '3.14'
       - run: python -m unittest discover -v
 
-  javascript:
-    name: JavaScript tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14'
-      - run: node tests/test.mjs
-
   reports:
     name: Rebuild reports
     runs-on: ubuntu-latest
