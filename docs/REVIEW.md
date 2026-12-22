@@ -4,7 +4,7 @@ Use this checklist for [issue #1](https://github.com/oakb1ack/Lupus/issues/1). O
 
 ## First pass · read the sources
 
-For each row, record the source page, species, survey date, spatial boundary, count, units, method and uncertainty. Record when the figure became public separately. Mark estimates, missing surveys and any corrections based on later years.
+For each row, record the source page, species, survey date, spatial boundary, count, units, method and uncertainty. Mark estimates, missing surveys and any corrections based on later years. Separately record the public release date and evidence URL for each value you transcribe.
 
 | Check | Evidence to read | Question for the reviewer |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ For each row, record the source page, species, survey date, spatial boundary, co
 
 - [ ] Compare with the [ledger](../data/audit.csv), [pack components](../data/wolf_packs.csv), [sector counts](../data/elk_sectors.csv) and [flight windows](../reports/survey_calendar.csv). Log each discrepancy, including unresolved differences.
 - [ ] Trace the exact [Table 2](https://doi.org/10.1002/wlb3.01358) values used for modelling. Verify what was known at each cutoff using the [training](../reports/training_availability.csv) and [forecast](../reports/availability.csv) reports. Matching counts alone do not establish equivalent methods.
+- [ ] For each row, enter the verified public release date (`release_date`, YYYY-MM-DD) and evidence URL (`release_source`) for the exact `mech_table2` value. A survey date or a report about a comparator does not establish release. If unverified, record `unknown` and leave the URL blank.
+- [ ] Record `forecast_eligible` and the reason for each row. Use `yes` only after verifying release by the cutoff, geographic scope, processing and independence from later observations. Use `no` for confirmed exclusions and `pending` for unresolved cases. Exclude pending rows from forecasts.
 - [ ] Agree the forecast date and winter convention before refitting. The proposed date is 31 December of the preceding calendar year.
 - [ ] Record reviewer, date, evidence URL and page, independently transcribed value, decision and rationale in the PR review. Keep disputed inputs pending. Update the ledger only when the supporting evidence is available.
 - [ ] Run the [reproduction checks](METHODS.md) after any data change. Have another researcher inspect the resulting diff.
